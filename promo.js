@@ -1,9 +1,24 @@
 /* Apex Division: sales promos.
    Controls the site banner and enrollment tagging. Promos turn on and off by date (Central time).
-   Preview: add ?promo=bf to a page URL (?promo=none hides it).
-   Codes live in Stripe (Products > Coupons): BLACKFRIDAY15 and BLACKFRIDAY10, both expire Dec 1, 11:59 pm CT. */
+   Preview: add ?promo=ny or ?promo=bf to a page URL (?promo=none hides it).
+   Codes live in Stripe (Products > Coupons): NEWYEAR15 (expires Jan 31, 11:59 pm CT); BLACKFRIDAY15/10 expired Dec 1. */
 
 window.APEX_PROMOS = [
+  {
+    id: 'ny',
+    start: '2026-12-28T00:00:00-06:00',
+    end:   '2027-01-31T23:59:59-06:00',
+    tag:   'New Year Sale',
+    big:   '15% Off',
+    title: 'Every month. <span>For as long as you stay.</span>',
+    text:  'Start any monthly coaching plan or in-person training pack in January and your 15% discount never expires. Online from anywhere, or 1-on-1 in person on the Northshore.',
+    cta:   'Claim 15% Off',
+    short: '15% off every month you stay, for any coaching plan or in-person pack. Code NEWYEAR15 is applied automatically at checkout. Ends Jan 31.',
+    prog:  '',
+    stripText: '15% off monthly training, every month',
+    codes: { monthly: 'NEWYEAR15' },
+    bonus: 'New Year: NEWYEAR15 (15% off monthly, every month)'
+  },
   {
     id: 'bf',
     start: '2026-11-23T00:00:00-06:00',

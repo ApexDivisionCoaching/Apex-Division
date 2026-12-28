@@ -369,18 +369,31 @@ a.lx:hover{background:var(--card-2)}
   footer{padding-bottom:96px}
 }
 /* promo */
-.promo-strip{position:fixed;left:0;right:0;top:0;z-index:101;display:block;text-align:center;padding:8px var(--pad);background:var(--grad-gold);color:#0b0b0b;font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;line-height:1.3}
-.promo-strip u{text-decoration:none;border-bottom:1px solid #0b0b0b}
-@media (max-width:720px){.promo-strip .ps-tag{display:none}.promo-strip{font-size:12px;letter-spacing:1px}}
-body.has-strip .nav{top:var(--strip-h,34px)}
-body.has-strip .hero{padding-top:calc(110px + var(--strip-h,34px))}
-.promo{position:relative;margin-top:30px;width:100%;max-width:640px;border:1px solid var(--gold-dim);background:linear-gradient(180deg,rgba(201,168,76,.10),rgba(201,168,76,.02));padding:22px 24px;text-align:center}
-.promo .p-tag{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);font-weight:700}
-.promo h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,4vw,34px);letter-spacing:1px;line-height:1.05;margin:6px 0 8px}
+.promo-strip{position:fixed;left:0;right:0;top:0;z-index:101;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;padding:11px var(--pad);background:linear-gradient(100deg,#b8913a 0%,#e8c96a 25%,#fff1c4 50%,#e8c96a 75%,#b8913a 100%);background-size:250% 100%;animation:shimmer 5s linear infinite;color:#0b0b0b;font-family:'Barlow Condensed',sans-serif;font-size:15px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;line-height:1.25;box-shadow:0 4px 24px rgba(201,168,76,.35)}
+.promo-strip .ps-dot{width:9px;height:9px;border-radius:50%;background:#0b0b0b;animation:pulse 1.4s ease-in-out infinite;flex:none}
+.promo-strip .ps-cd{background:#0b0b0b;color:var(--gold-light);padding:3px 8px;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.promo-strip u{text-decoration:none;border-bottom:2px solid #0b0b0b}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:-150% 0}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+@keyframes promoGlow{0%,100%{box-shadow:0 0 0 1px var(--gold),0 0 28px rgba(201,168,76,.25)}50%{box-shadow:0 0 0 1px var(--gold-light),0 0 54px rgba(201,168,76,.5)}}
+@media (prefers-reduced-motion:reduce){.promo-strip,.promo-strip .ps-dot,.promo{animation:none}}
+@media (max-width:720px){.promo-strip .ps-tag{display:none}.promo-strip{font-size:13px;letter-spacing:1px;gap:6px;padding:9px 12px}}
+body.has-strip .nav{top:var(--strip-h,40px)}
+body.has-strip .hero{padding-top:calc(100px + var(--strip-h,40px))}
+body.has-promo .hero-logo{max-width:min(240px,55vw)}
+.promo{position:relative;margin:6px 0 34px;width:100%;max-width:620px;background:radial-gradient(120% 90% at 50% 0%,rgba(201,168,76,.22),rgba(201,168,76,.03) 70%),#0d0c09;padding:26px 26px 24px;text-align:center;animation:promoGlow 3s ease-in-out infinite}
+.promo .p-tag{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:5px;text-transform:uppercase;color:#0b0b0b;background:var(--gold);font-weight:700;padding:4px 12px}
+.promo .p-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,13vw,104px);line-height:.9;margin:14px 0 2px;background:linear-gradient(180deg,#fff3c9,#e2bf5e 55%,#a9822f);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:2px}
+.promo h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,4.2vw,32px);letter-spacing:1.5px;line-height:1.05;margin:0 0 10px;color:var(--white)}
 .promo h3 span{color:var(--gold)}
-.promo p{font-size:14px;color:var(--muted);line-height:1.6}
-.promo .p-end{margin-top:10px;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gray)}
-.promo .p-end b{color:var(--gold-light);font-weight:700}
+.promo p{font-size:14.5px;color:var(--muted);line-height:1.6;max-width:480px;margin:0 auto}
+.promo .p-cd{display:flex;justify-content:center;gap:8px;margin:18px 0}
+.promo .p-cd div{min-width:62px;border:1px solid var(--gold-dim);background:rgba(0,0,0,.5);padding:8px 6px}
+.promo .p-cd b{display:block;font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--gold-light);line-height:1;font-variant-numeric:tabular-nums}
+.promo .p-cd span{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gray)}
+.promo .btn{margin-top:2px}
+.promo .p-code{margin-top:12px;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray)}
+.promo .p-code b{color:var(--gold-light);border:1px dashed var(--gold-dim);padding:2px 8px;margin:0 2px}
 .promo-line{border-left:3px solid var(--gold);background:rgba(201,168,76,.07);padding:12px 16px;margin:18px 0 0;font-size:14px;color:var(--white)}
 .promo-line b{color:var(--gold);font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;font-size:12px;margin-right:6px}
 </style>
@@ -404,6 +417,7 @@ body.has-strip .hero{padding-top:calc(110px + var(--strip-h,34px))}
 <!-- HERO -->
 <header class="hero" id="top">
   <img src="logo-hero.png" alt="Apex Division — Reach Your Peak With Apex Division" class="hero-logo">
+  <div class="promo" id="promo" hidden></div>
   <h1>YOUR GOAL.<br><span class="outline">YOUR PLAN.</span></h1>
   <p>Lose fat, build muscle, get strong, or just finally start. Answer 6 quick questions and we'll match you with the plan that fits your goals, your schedule, and your budget.</p>
   <div class="hero-actions">
@@ -411,7 +425,6 @@ body.has-strip .hero{padding-top:calc(110px + var(--strip-h,34px))}
     <a href="#" class="btn btn-line" data-link="calendly">Book A Free Call</a>
   </div>
   <div class="hero-note">No pressure · No commitment · Free</div>
-  <div class="promo" id="promo" hidden></div>
   <div class="stat-bar">
     <div class="stat"><b>NASM</b><span>Certified Coaches</span></div>
     <div class="stat"><b>100%</b><span>Custom Plans</span></div>
@@ -1017,13 +1030,20 @@ function toastMsg(m){let t=document.querySelector('.toast');if(!t){t=document.cr
   var P=window.apexPromo&&apexPromo();
   if(P){
     var end=new Date(P.end).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/Chicago'});
-    var b=document.getElementById('promo');
-    b.innerHTML='<div class="p-tag">'+P.tag+'</div><h3>'+P.title+'</h3><p>'+P.text+'</p><div class="p-end">Ends <b>'+end+'</b></div>';
-    b.hidden=false;
+    var b=document.getElementById('promo'), endMs=Date.parse(P.end);
+    b.innerHTML='<div class="p-tag">'+P.tag+'</div>'+(P.big?'<div class="p-big">'+P.big+'</div>':'')+'<h3>'+P.title+'</h3><p>'+P.text+'</p>'
+      +'<div class="p-cd" aria-label="Time left"><div><b data-cd="d">0</b><span>Days</span></div><div><b data-cd="h">0</b><span>Hrs</span></div><div><b data-cd="m">0</b><span>Min</span></div><div><b data-cd="s">0</b><span>Sec</span></div></div>'
+      +'<a href="#packages" class="btn btn-gold">'+(P.cta||'See Plans')+' →</a>'
+      +(P.codes&&P.codes.monthly?'<div class="p-code">Code <b>'+P.codes.monthly+'</b> applied automatically at checkout</div>':'');
+    b.hidden=false;document.body.classList.add('has-promo');
     var st=document.getElementById('promoStrip');
-    st.innerHTML='<span class="ps-tag">'+P.tag+' · </span>'+P.stripText+' · Ends '+end+' <u>See plans →</u>';
+    st.innerHTML='<span class="ps-dot"></span><span><span class="ps-tag">'+P.tag+' · </span>'+P.stripText+'</span><span class="ps-cd" data-cd="strip"></span><u>Claim it →</u>';
     st.hidden=false;document.body.classList.add('has-strip');
     var fit=function(){document.body.style.setProperty('--strip-h',st.offsetHeight+'px');};fit();addEventListener('resize',fit);
+    var tick=function(){var t=Math.max(0,endMs-Date.now()),d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),sc=Math.floor(t%6e4/1e3);
+      var q=function(k,v){var e=b.querySelector('[data-cd="'+k+'"]');if(e)e.textContent=v;};q('d',d);q('h',h);q('m',String(m).padStart(2,'0'));q('s',String(sc).padStart(2,'0'));
+      st.querySelector('[data-cd="strip"]').textContent=(d?d+'d ':'')+h+'h '+String(m).padStart(2,'0')+'m left';};
+    tick();setInterval(tick,1000);
     document.querySelectorAll('[data-promo-line]').forEach(function(el){el.innerHTML='<b>'+P.tag+'</b>'+P.short;el.hidden=false;});
     if(P.prog) document.querySelectorAll('[data-promo-prog]').forEach(function(el){el.innerHTML='<b>'+P.tag+'</b>'+P.prog;el.hidden=false;});
   }
